@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoDB CRUD Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛍️ MongoDB CRUD Demo</h1>
+            <p>Product Management System</p>
+        </header>
+
+        <!-- CREATE Section -->
+        <section class="card">
+            <h2>➕ Create Product</h2>
+            <form id="createForm">
+                <div class="form-group">
+                    <label for="name">Product Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="price">Price *</label>
+                    <input type="number" id="price" name="price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <input type="text" id="category" name="category" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Product</button>
+            </form>
+        </section>
+
+        <!-- SEARCH Section -->
+        <section class="card">
+            <h2>🔍 Search & Filter</h2>
+            <div class="search-controls">
+                <input type="text" id="searchTerm" placeholder="Search by name...">
+                <button onclick="searchProducts()" class="btn btn-secondary">Search</button>
+                <input type="text" id="categoryFilter" placeholder="Filter by category...">
+                <button onclick="filterByCategory()" class="btn btn-secondary">Filter</button>
+                <button onclick="loadAllProducts()" class="btn btn-secondary">Show All</button>
+            </div>
+        </section>
+
+        <!-- Products Display Section -->
+        <section class="card">
+            <h2>📋 Products List</h2>
+            <div id="productsList" class="products-grid">
+                <p class="loading">Loading products...</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h2>✏️ Edit Product</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label for="editName">Product Name *</label>
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPrice">Price *</label>
+                    <input type="number" id="editPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCategory">Category *</label>
+                    <input type="text" id="editCategory" required>
+                </div>
+                <div class="form-group">
+                    <label for="editDescription">Description</label>
+                    <textarea id="editDescription" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-success">Update</button>
+                    <button type="button" onclick="closeEditModal()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
